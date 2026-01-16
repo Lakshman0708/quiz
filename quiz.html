@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Computer Quiz App</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        max-width: 700px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+        text-align: center;
+    }
+    .timer {
+        text-align: center;
+        font-size: 18px;
+        color: #d9534f;
+        margin-bottom: 20px;
+    }
+    .question {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+    .options label {
+        display: block;
+        padding: 8px;
+        margin-bottom: 8px;
+        background: #f1f1f1;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .options input {
+        margin-right: 8px;
+    }
+    button {
+        padding: 10px 18px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background: #007bff;
+        color: white;
+    }
+    button:hover {
+        background: #0056b3;
+    }
+    .result {
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Computer Quiz</h1>
+    <div class="timer" id="timer">Time Left: 05:00</div>
+    <div id="quiz">
+        <div class="question" id="question"></div>
+        <div class="options" id="options"></div>
+        <button onclick="nextQuestion()">Next</button>
+    </div>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+const questions = [
+    {q:"What does CPU stand for?", o:["Central Processing Unit","Computer Processing Unit","Control Processing Unit","Central Program Unit"], a:0},
+    {q:"Which one is an input device?", o:["Monitor","Printer","Keyboard","Speaker"], a:2},
+    {q:"What is the brain of the computer?", o:["RAM","CPU","Hard Disk","Monitor"], a:1},
+    {q:"Which memory is volatile?", o:["ROM","Hard Disk","RAM","SSD"], a:2},
+    {q:"What does RAM stand for?", o:["Read Access Memory","Random Access Memory","Run Access Memory","Real Access Memory"], a:1},
+    {q:"Which is an output device?", o:["Mouse","Keyboard","Monitor","Scanner"], a:2},
+    {q:"What does HTML stand for?", o:["Hyper Text Markup Language","High Text Machine Language","Hyperlinks Text Mark Language","None"], a:0},
+    {q:"Which is system software?", o:["MS Word","Windows","Photoshop","Chrome"], a:1},
+    {q:"What is the full form of USB?", o:["Universal Serial Bus","Uniform Serial Bus","Universal System Bus","Unique Serial Bus"], a:0},
+    {q:"Which stores permanent data?", o:["RAM","Cache","ROM","Register"], a:2},
+    {q:"What does ALU do?", o:["Stores data","Processes data","Controls system","Displays output"], a:1},
+    {q:"Which is not a programming language?", o:["Python","Java","HTML","C"], a:2},
+    {q:"Which device is used to scan?", o:["Printer","Scanner","Monitor","Speaker"], a:1},
+    {q:"What is software?", o:["Hardware part","Programs","Input device","Output device"], a:1},
+    {q:"Which one is secondary storage?", o:["RAM","ROM","Hard Disk","Cache"], a:2},
+    {q:"What does OS stand for?", o:["Open Software","Operating System","Output System","Office System"], a:1},
+    {q:"Which key deletes text?", o:["Enter","Shift","Delete","Ctrl"], a:2},
+    {q:"What is Internet?", o:["Network of networks","Single network","LAN","WAN"], a:0},
+    {q:"Which is a web browser?", o:["Google","Windows","Chrome","Linux"], a:2},
+    {q:"What does WWW stand for?", o:["World Wide Web","World Web Wide","Wide World Web","Web World Wide"], a:0}
+];
+
+let current = 0;
+let score = 0;
+let time = 300;
+let timer;
+
+function startTimer() {
+    timer = setInterval(() => {
+        let min = Math.floor(time / 60);
+        let sec = time % 60;
+        document.getElementById("timer").innerText =
+            `Time Left: ${String(min).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
+        time--;
+        if (time < 0) {
+            clearInterval(timer);
+            endQuiz();
+        }
+    }, 1000);
+}
+
+function loadQuestion() {
+    const q = questions[current];
+    document.getElementById("question").innerText = (current+1)+". "+q.q;
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+    q.o.forEach((opt, i) => {
+        optionsDiv.innerHTML +=
+            `<label><input type="radio" name="option" value="${i}"> ${opt}</label>`;
+    });
+}
+
+function nextQuestion() {
+    const selected = document.querySelector('input[name="option"]:checked');
+    if (selected && parseInt(selected.value) === questions[current].a) {
+        score++;
+    }
+    current++;
+    if (current < questions.length) {
+        loadQuestion();
+    } else {
+        endQuiz();
+    }
+}
+
+function endQuiz() {
+    clearInterval(timer);
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").innerText =
+        `Quiz Over! Your Score: ${score} / ${questions.length}`;
+}
+
+startTimer();
+loadQuestion();
+</script>
+
+</body>
+</html>
